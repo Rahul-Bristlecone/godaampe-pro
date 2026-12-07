@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download · GodaamPe</title>
+  <meta name="description" content="Get GodaamPe: the Windows app from the Microsoft Store, or the web app in your browser.">
+  <link rel="canonical" href="https://godaampe.com/downloads/">
+  <meta name="theme-color" content="#f3f3f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202020" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GodaamPe">
+  <meta property="og:title" content="Download GodaamPe">
+  <meta property="og:description" content="The Windows app from the Microsoft Store, or the web app in your browser.">
+  <meta property="og:url" content="https://godaampe.com/downloads/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/godaampe-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="container strip">
+    <a class="brand" href="/about/">
+      <picture>
+        <source srcset="/assets/godaampe-logo-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/assets/godaampe-logo.svg" width="150" height="50" alt="GodaamPe">
+      </picture>
+    </a>
+    <nav class="pills" aria-label="GodaamPe">
+      <a class="pill" href="/about/">About</a>
+      <a class="pill" href="/support/">Support</a>
+      <a class="pill" href="/privacy/">Privacy Policy</a>
+    </nav>
+    <div class="pills solo">
+      <a class="pill" href="/downloads/" aria-current="page">
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.5"/><path d="m6 9 4 3.5L14 9"/><path d="M4 16.5h12"/></svg>
+        Download
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero compact">
+      <p class="eyebrow">GodaamPe</p>
+      <h1 class="hero-title">Download GodaamPe</h1>
+      <p class="hero-description">Install the Windows app from the Microsoft Store, or use GodaamPe in your browser.</p>
+    </section>
+
+    <!--
+      Neither is published yet, so each button opens a "coming soon" dialog (HTML popover, no JavaScript). When one
+      is ready, turn its button into a link to the Microsoft Store listing or the web app, and delete its dialog.
+    -->
+    <div class="grid cols-2">
+      <section class="card download-card" aria-labelledby="windows-app">
+        <div class="card-header">
+          <span class="icon-tile">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.5"/><path d="M7 16.5h6"/><path d="M10 13.5v3"/></svg>
+          </span>
+          <div>
+            <h2 class="card-title" id="windows-app">Windows app</h2>
+            <p class="caption secondary">Windows 10 (version 1809 or later) or Windows 11</p>
+          </div>
+        </div>
+        <p class="secondary">Install the GodaamPe app from the Microsoft Store to use the Retailer Portal, Supplier Portal and Sales Hub on Windows.</p>
+        <div class="download-action">
+          <button type="button" class="store-button" popovertarget="windows-app-soon">
+            <img src="/assets/microsoft-store.svg" width="28" height="28" alt="">
+            <span class="store-button-text">
+              <span class="store-button-small">Download from the</span>
+              <span class="store-button-large">Microsoft Store</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card download-card" aria-labelledby="web-app">
+        <div class="card-header">
+          <span class="icon-tile">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15"/><path d="M10 2.5c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5z"/></svg>
+          </span>
+          <div>
+            <h2 class="card-title" id="web-app">Web app</h2>
+            <p class="caption secondary">In your browser</p>
+          </div>
+        </div>
+        <p class="secondary">Use GodaamPe in your browser without installing the Windows app.</p>
+        <div class="download-action">
+          <button type="button" class="button accent large" popovertarget="web-app-soon">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15"/><path d="M10 2.5c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5z"/></svg>
+            Open the web app
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="dialog" id="windows-app-soon" popover role="dialog" aria-labelledby="windows-app-soon-title">
+      <div class="dialog-content">
+        <h2 class="dialog-title" id="windows-app-soon-title">Coming soon to the Microsoft Store</h2>
+        <p>We're getting the GodaamPe app ready for the Microsoft Store. Check back here soon to download it.</p>
+      </div>
+      <div class="dialog-commands">
+        <button type="button" class="button accent" popovertarget="windows-app-soon" popovertargetaction="hide" autofocus>OK</button>
+      </div>
+    </div>
+
+    <div class="dialog" id="web-app-soon" popover role="dialog" aria-labelledby="web-app-soon-title">
+      <div class="dialog-content">
+        <h2 class="dialog-title" id="web-app-soon-title">The web app is coming soon</h2>
+        <p>We're getting GodaamPe ready to use in your browser. Check back here soon.</p>
+      </div>
+      <div class="dialog-commands">
+        <button type="button" class="button accent" popovertarget="web-app-soon" popovertargetaction="hide" autofocus>OK</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container">
+    <div class="footer-inner">
+      <p class="copyright">
+        <img src="/assets/godaampe-mark.svg" width="26" height="26" alt="">
+        <span>© 2026 GodaamPe India Pvt. Ltd. All rights reserved.</span>
+      </p>
+      <ul class="footer-links">
+        <li><a class="hyperlink" href="/about/">About</a></li>
+        <li><a class="hyperlink" href="/support/">Support</a></li>
+        <li><a class="hyperlink" href="/privacy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
