@@ -1,9 +1,9 @@
 /*
   GodaamPe website: the app's WinUI 3 look, in CSS.
 
-  The colours follow WinUI-style theme resources (their names are in the comments). Light or dark follows the visitor's
-  system theme, as the app follows Windows. The green #518059 is the website's primary trademark accent, while purple
-  #7d6d98 is reserved for the Download and "Open the web app" actions. Sizes follow WinUI's type
+  The colours are WinUI's theme resources (their names are in the comments). Light or dark follows the visitor's
+  system theme, as the app follows Windows. The accent is Windows 11's default blue, which the app shows on a PC with
+  the default accent colour: to use another, change the --accent-* values in both themes. Sizes follow WinUI's type
   ramp (Caption 12, Body 14, Subtitle 20, Title Large 40) and corner radii (controls 4 px, cards 8 px), and the page
   layout copies the app's sign-in page: logo and pills in a strip at the top, content on Mica, the crate mark and
   copyright notice at the bottom. The strip adds a Download pill of its own in the top right corner.
@@ -14,25 +14,18 @@
 :root {
   color-scheme: light dark;
 
-  /* Accent: GodaamPe green #518059 for the primary accent, fill states and text accent. */
-  --accent-fill: #518059;                       /* AccentFillColorDefault */
-  --accent-fill-hover: rgb(81 128 89 / 0.9);    /* AccentFillColorSecondary */
-  --accent-fill-pressed: rgb(81 128 89 / 0.8);  /* AccentFillColorTertiary */
-  --accent-text: #518059;                       /* AccentTextFillColorPrimary */
-  --accent-text-hover: #3f6546;                 /* AccentTextFillColorSecondary */
-  --accent-text-pressed: #518059;               /* AccentTextFillColorTertiary */
+  /* Accent: SystemAccentColorDark1, Dark2 and Dark3 for the default blue */
+  --accent-fill: #0067c0;                       /* AccentFillColorDefault */
+  --accent-fill-hover: rgb(0 103 192 / 0.9);    /* AccentFillColorSecondary */
+  --accent-fill-pressed: rgb(0 103 192 / 0.8);  /* AccentFillColorTertiary */
+  --accent-text: #003e92;                       /* AccentTextFillColorPrimary */
+  --accent-text-hover: #001a68;                 /* AccentTextFillColorSecondary */
+  --accent-text-pressed: #0067c0;               /* AccentTextFillColorTertiary */
   --on-accent: #ffffff;                         /* TextOnAccentFillColorPrimary */
   --on-accent-pressed: rgb(255 255 255 / 0.7);  /* TextOnAccentFillColorSecondary */
-  /* The app's own hover for pills, links and buttons: a pale green tint. */
-  --accent-hover-fill: #dfe9e1;
-  --accent-pressed-fill: #c5d7c8;                /* SystemAccentColorLight3 */
-
-  /* Download and web-app actions use GodaamPe purple #7d6d98. */
-  --download-fill: #7d6d98;
-  --download-fill-hover: rgb(125 109 152 / 0.9);
-  --download-fill-pressed: rgb(125 109 152 / 0.8);
-  --download-hover-fill: #e8e4ef;
-  --download-pressed-fill: #d2cadd;
+  /* The app's own hover for pills, links and buttons (AccentHover.xaml): halfway from Light3 to white. */
+  --accent-hover-fill: #ccf5ff;
+  --accent-pressed-fill: #99ebff;               /* SystemAccentColorLight3 */
 
   --text-primary: rgb(0 0 0 / 0.8956);          /* TextFillColorPrimary */
   --text-secondary: rgb(0 0 0 / 0.6063);        /* TextFillColorSecondary */
@@ -77,23 +70,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Accent: green #518059 remains the primary brand accent in dark theme; text uses a lighter tint. */
-    --accent-fill: #518059;
-    --accent-fill-hover: rgb(81 128 89 / 0.9);
-    --accent-fill-pressed: rgb(81 128 89 / 0.8);
-    --accent-text: #82a88a;
-    --accent-text-hover: #9bb9a1;
-    --accent-text-pressed: #82a88a;
-    --on-accent: #ffffff;
-    --on-accent-pressed: rgb(255 255 255 / 0.7);
-    --accent-hover-fill: rgb(81 128 89 / 0.18);
-    --accent-pressed-fill: rgb(81 128 89 / 0.26);
-    /* Download: purple #7d6d98 remains unchanged in dark theme. */
-    --download-fill: #7d6d98;
-    --download-fill-hover: rgb(125 109 152 / 0.9);
-    --download-fill-pressed: rgb(125 109 152 / 0.8);
-    --download-hover-fill: rgb(125 109 152 / 0.18);
-    --download-pressed-fill: rgb(125 109 152 / 0.26);
+    /* Accent: SystemAccentColorLight2 and Light3; hovers Dark3 and Dark2, as the app's dark theme */
+    --accent-fill: #4cc2ff;
+    --accent-fill-hover: rgb(76 194 255 / 0.9);
+    --accent-fill-pressed: rgb(76 194 255 / 0.8);
+    --accent-text: #99ebff;
+    --accent-text-hover: #99ebff;
+    --accent-text-pressed: #4cc2ff;
+    --on-accent: #000000;
+    --on-accent-pressed: rgb(0 0 0 / 0.5);
+    --accent-hover-fill: #001a68;
+    --accent-pressed-fill: #003e92;
 
     --text-primary: #ffffff;
     --text-secondary: rgb(255 255 255 / 0.786);
@@ -303,7 +290,7 @@ main {
   color: var(--on-accent);
 }
 
-/* The Download pill: a track of its own in the top right corner, with the purple trademark colour. */
+/* The Download pill: a track of its own in the top right corner, its text in the accent colour until it's the page. */
 .pills.solo {
   justify-self: end;
 }
@@ -316,19 +303,7 @@ main {
 }
 
 .pills.solo .pill:not([aria-current="page"]) {
-  color: var(--download-fill);
-}
-
-.pills.solo .pill[aria-current="page"] {
-  background: var(--download-fill);
-}
-
-.pills.solo .pill:not([aria-current="page"]):hover {
-  background: var(--download-hover-fill);
-}
-
-.pills.solo .pill:not([aria-current="page"]):active {
-  background: var(--download-pressed-fill);
+  color: var(--accent-text);
 }
 
 .pill .icon {
@@ -440,21 +415,6 @@ main {
 
 .button.accent:active {
   background: var(--accent-fill-pressed);
-  color: var(--on-accent-pressed);
-}
-
-/* The web-app action: purple #7d6d98, reserved for "Open the web app". */
-.button.accent.web-app-button {
-  background: var(--download-fill);
-  color: var(--on-accent);
-}
-
-.button.accent.web-app-button:hover {
-  background: var(--download-fill-hover);
-}
-
-.button.accent.web-app-button:active {
-  background: var(--download-fill-pressed);
   color: var(--on-accent-pressed);
 }
 

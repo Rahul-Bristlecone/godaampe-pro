@@ -69,7 +69,7 @@ The website repeats what the app says, so a change in the app updates the websit
 | The FAQs (`src/App/Helpers/Faqs.cs`) | The Expanders under **Frequently asked questions** in `support/index.html`, word for word |
 | Support email, phone, WhatsApp or hours, or the company's legal name (`Company` in `src/App/appsettings.json`) | The contact cards in `support/index.html`, the support hours on `about/index.html`, and the copyright line in every page's footer |
 | What the support dialog asks people to include (`SupportContent.xaml`, each portal's account code location) | **To help us find your account quickly, include** in `support/index.html` |
-| Where Export My Data and Delete My Data are (each portal's **Your Data**) | **Export or delete your data** in `support/index.html` |
+| Where Export My Data and Delete My Data are (each portal's **Your Data**), or who may use them (the account owner only, the privacy policy's section 6.3) | **Export or delete your data** in `support/index.html`, and the **Your data, your control** card on `about/index.html` |
 | A portal's name, tagline or description (`Tagline` and `Description` in each portal's `*Module.cs`) | That portal's card on `about/index.html` |
 | The app's logos (`src/App/Assets`) | Copy them into `assets/` again, and make `godaampe-logo-dark.svg` from `GodaamPeLogo.svg` with the tagline's `#4B5356` changed to `#C9CED1` |
 
