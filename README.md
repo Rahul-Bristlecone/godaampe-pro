@@ -7,7 +7,7 @@ _Last updated: 7 December 2026._
 | Address | Page | What's on it |
 |---|---|---|
 | `/about` | [about/index.html](about/index.html) | What GodaamPe is, the three portals and what you need to run it |
-| `/downloads` | [downloads/index.html](downloads/index.html) | The Windows app (a **Download from the Microsoft Store** button) and the web app (**Open the web app**). Each button opens a "coming soon" dialog for now. Every page's **Download** pill, top right, opens it |
+| `/downloads` | [downloads/index.html](downloads/index.html) | The Windows app (a **Download from the Microsoft Store** button) and the web app (**Open the web app**). The Store button opens the GodaamPe listing. The web app button opens a "coming soon" dialog. Every page's **Download** pill, top right, opens it |
 | `/support` | [support/index.html](support/index.html) | Support email, phone, WhatsApp and hours; what to include; exporting or deleting your data; the app's FAQs |
 | `/privacy` | [privacy/index.html](privacy/index.html) | The privacy policy the app shows before registering, word for word, and the app's On This PC notes |
 
@@ -73,4 +73,4 @@ The website repeats what the app says, so a change in the app updates the websit
 | A portal's name, tagline or description (`Tagline` and `Description` in each portal's `*Module.cs`) | That portal's card on `about/index.html` |
 | The app's logos (`src/App/Assets`) | Copy them into `assets/` again, and make `godaampe-logo-dark.svg` from `GodaamPeLogo.svg` with the tagline's `#4B5356` changed to `#C9CED1` |
 
-The downloads page's two buttons open **coming soon** dialogs because neither destination is published. When one is ready, turn its `<button … popovertarget="…">` into an `<a href="…">` with the same class and content, pointing at the Microsoft Store listing or the web app's address, and delete its `<div class="dialog" popover>`. The Microsoft Store button goes live with stage 3 of the Store launch ([MICROSOFT-STORE.md, step 10](../docs/app/MICROSOFT-STORE.md#step-10-launch-in-three-stages)). Update the copyright year in the footers each January.
+The Windows download links to [GodaamPe on the Microsoft Store](https://apps.microsoft.com/detail/9n1v76mk1cr8). When the web app launches, replace its button with a link and remove the web app dialog. Update the copyright year in the footers each January.

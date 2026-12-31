@@ -47,10 +47,6 @@
       <p class="hero-description">Install the Windows app from the Microsoft Store, or use GodaamPe in your browser.</p>
     </section>
 
-    <!--
-      Neither is published yet, so each button opens a "coming soon" dialog (HTML popover, no JavaScript). When one
-      is ready, turn its button into a link to the Microsoft Store listing or the web app, and delete its dialog.
-    -->
     <div class="grid cols-2">
       <section class="card download-card" aria-labelledby="windows-app">
         <div class="card-header">
@@ -64,13 +60,13 @@
         </div>
         <p class="secondary">Install the GodaamPe app from the Microsoft Store to use the Retailer Portal, Supplier Portal and Sales Hub on Windows.</p>
         <div class="download-action">
-          <button type="button" class="store-button" popovertarget="windows-app-soon">
+          <a class="store-button" href="https://apps.microsoft.com/detail/9n1v76mk1cr8">
             <img src="/assets/microsoft-store.svg" width="28" height="28" alt="">
             <span class="store-button-text">
               <span class="store-button-small">Download from the</span>
               <span class="store-button-large">Microsoft Store</span>
             </span>
-          </button>
+          </a>
         </div>
       </section>
 
@@ -92,16 +88,6 @@
           </button>
         </div>
       </section>
-    </div>
-
-    <div class="dialog" id="windows-app-soon" popover role="dialog" aria-labelledby="windows-app-soon-title">
-      <div class="dialog-content">
-        <h2 class="dialog-title" id="windows-app-soon-title">Coming soon to the Microsoft Store</h2>
-        <p>We're getting the GodaamPe app ready for the Microsoft Store. Check back here soon to download it.</p>
-      </div>
-      <div class="dialog-commands">
-        <button type="button" class="button accent" popovertarget="windows-app-soon" popovertargetaction="hide" autofocus>OK</button>
-      </div>
     </div>
 
     <div class="dialog" id="web-app-soon" popover role="dialog" aria-labelledby="web-app-soon-title">
