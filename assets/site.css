@@ -279,7 +279,7 @@ main {
 }
 
 .pill {
-  min-width: 160px;
+  min-width: 120px;
   padding: 8px 22px 9px;
   border-radius: 19px;
   color: var(--text-secondary);
@@ -309,6 +309,7 @@ main {
 }
 
 .pills.solo .pill {
+  min-width: 160px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -350,30 +351,35 @@ main {
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.06em;
   color: var(--accent-text);
 }
 
 .hero-title {
   max-width: 900px;
   font-family: var(--font-display);
-  font-size: clamp(36px, 6vw, 52px);
-  line-height: 1.15;
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.2;
   text-wrap: balance;
+}
+
+.hero-tagline,
+.section-title,
+.card-title,
+.doc h2,
+.dialog-title {
+  font-size: 18px;
+  line-height: 24px;
 }
 
 .hero-tagline {
   max-width: 720px;
-  font-size: 22px;
-  line-height: 30px;
   font-weight: 600;
   text-wrap: balance;
 }
 
 .hero-description {
   max-width: 600px;
-  font-size: 16px;
-  line-height: 24px;
   color: var(--text-secondary);
   text-wrap: pretty;
 }
@@ -399,8 +405,215 @@ main {
   margin-top: 24px;
 }
 
-.hero.compact .hero-title {
-  font-size: clamp(32px, 5vw, 40px);
+.home-intro {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding-top: 40px;
+}
+
+.home-intro .hero-title {
+  color: var(--download-fill); /* Pe purple */
+  margin-block: 12px 16px;
+}
+
+.home-intro .hero-title span {
+  display: block;
+  color: var(--accent-text);
+}
+
+.home-intro .hero-description + .hero-description {
+  margin-top: 10px;
+}
+
+.home-intro .hero-actions {
+  justify-content: flex-start;
+}
+
+.trade-checks {
+  /* Match the Pe in the wordmark. */
+  --pe: var(--download-fill);
+  --ink: #55456e;
+  --accent-text: var(--ink);
+  --accent-hover-fill: var(--download-hover-fill);
+  min-width: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .trade-checks {
+    --ink: #ded1f4;
+  }
+}
+
+.trade-checks .card-title {
+  padding: 12px 16px;
+  background: var(--pe);
+  color: white;
+  border-radius: var(--radius-overlay);
+  text-wrap: balance;
+}
+
+.check-list {
+  margin: 6px 0 2px;
+  padding: 0;
+  list-style: none;
+  max-height: 26rem;
+  overflow-y: auto;
+  scroll-snap-type: y proximity;
+}
+
+.check-list li {
+  display: grid;
+  padding-block: 5px;
+  scroll-snap-align: start;
+}
+
+.check-list .icon-tile {
+  background: var(--pe);
+  color: white;
+}
+
+.check-list .card-header {
+  padding: 14px;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-overlay);
+}
+
+.trade-checks .card-heading {
+  color: var(--ink);
+  margin-bottom: 4px;
+  text-wrap: balance;
+}
+
+.check-hint {
+  padding: 8px 14px;
+}
+
+.check-controls {
+  display: none;
+  padding: 2px 8px 8px;
+}
+
+.check-controls span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 36px;
+  padding-inline: 10px;
+  border-radius: var(--radius-control);
+  color: var(--accent-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check-controls .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.check-controls span:hover {
+  background: var(--accent-hover-fill);
+}
+
+.check-controls input:focus-visible ~ span {
+  outline: 2px solid var(--focus-outer);
+}
+
+.check-controls input:checked ~ .check-off,
+.check-controls input:not(:checked) ~ .check-on {
+  display: none;
+}
+
+.scenario-deck {
+  display: grid;
+  gap: 32px;
+}
+
+.scenario {
+  min-width: 0;
+}
+
+/* Render every example in reading order without animation or in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports selector(:has(input:checked)) {
+    .check-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .check-browse {
+      margin-left: auto;
+    }
+
+    .trade-checks:not(:has(.check-browse input:checked)) .check-hint,
+    .trade-checks:has(.check-browse input:checked) .check-pause {
+      display: none;
+    }
+
+    /* Stack each complete story in the same cell so changing the three cards
+       together never shifts the FAQ below the deck. */
+    .scenario {
+      grid-area: 1 / 1;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      animation: scenario-loop 80s ease-in-out infinite;
+      animation-delay: calc((var(--story) - 4) * 20s);
+    }
+
+    /* The tallest card sets all three row heights so wrapping never clips text. */
+    .trade-checks:not(:has(.check-browse input:checked)) .check-list {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      max-height: none;
+      overflow: clip;
+      scroll-snap-type: none;
+    }
+
+    :where(.trade-checks:not(:has(.check-browse input:checked))) .check-list li {
+      grid-area: 1 / 1;
+      position: relative;
+      animation: trade-loop 90s ease-in-out infinite both;
+      animation-delay: calc((var(--slot) - 3) * 6s - 1s);
+    }
+
+    .scenario-deck:focus-visible .scenario,
+    .trade-checks:has(.check-pause input:checked) .check-list li,
+    .trade-checks .check-list:focus-visible li {
+      animation-play-state: paused;
+    }
+
+    @media (hover: hover) {
+      .scenario-deck:hover .scenario,
+      .trade-checks .check-list:hover li {
+        animation-play-state: paused;
+      }
+    }
+  }
+}
+
+/* Four stories, with a brief crossfade every 20 seconds. */
+@keyframes scenario-loop {
+  0%, 24.6%, 100% { opacity: 1; visibility: visible; }
+  25%, 99.6% { opacity: 0; visibility: hidden; }
+}
+
+/* Offset by whole grid rows so the browser paints text at its final position
+   instead of resampling a transformed layer after each 450ms slide. */
+@keyframes trade-loop {
+  0% { top: 300%; }
+  0.5%, 6.666667% { top: 200%; }
+  7.166667%, 13.333333% { top: 100%; }
+  13.833333%, 20% { top: 0; }
+  20.5%, 100% { top: -100%; }
+}
+
+@media print {
+  .check-list { max-height: none; }
+  .check-hint { display: none; }
 }
 
 /* ---------- Buttons and links ---------- */
@@ -451,7 +664,7 @@ main {
   color: var(--on-accent-pressed);
 }
 
-/* The web-app action: purple #7d6d98, reserved for "Open the web app". */
+/* The web-app action: purple #7d6d98, reserved for web app availability. */
 .button.accent.web-app-button {
   background: var(--download-fill);
   color: var(--on-accent);
@@ -512,11 +725,6 @@ main {
 
 .section {
   margin-top: 48px;
-}
-
-.section-title {
-  font-size: 20px;
-  line-height: 28px;
 }
 
 .section-lead {
@@ -580,11 +788,6 @@ a.card:active {
   display: flex;
   align-items: center;
   gap: 14px;
-}
-
-.card-title {
-  font-size: 20px;
-  line-height: 28px;
 }
 
 .card-heading {
@@ -1000,8 +1203,6 @@ a.contact-card .value {
   margin: 28px 0 8px;
   padding-top: 24px;
   border-top: 1px solid var(--divider);
-  font-size: 20px;
-  line-height: 28px;
   scroll-margin-top: 16px;
 }
 
@@ -1046,7 +1247,15 @@ a.contact-card .value {
   padding-left: 22px;
 }
 
-/* ---------- Downloads: the Windows app and the web app, side by side, their buttons level at the bottom ---------- */
+/* ---------- Downloads ---------- */
+
+#google-play:not(:target) {
+  display: none;
+}
+
+#google-play {
+  scroll-margin-block: 24px;
+}
 
 .download-card {
   display: flex;
@@ -1063,7 +1272,7 @@ a.contact-card .value {
   min-height: 48px;
 }
 
-/* The Microsoft Store button: black in both themes, as Microsoft's own "Download from the Microsoft Store" badge. */
+/* Both store links use the same dark background in either theme. */
 .store-button {
   display: inline-flex;
   align-items: center;
@@ -1138,8 +1347,6 @@ a.contact-card .value {
 
 .dialog-title {
   margin-bottom: 12px;
-  font-size: 20px;
-  line-height: 28px;
 }
 
 .dialog-commands {
@@ -1280,6 +1487,12 @@ a.contact-card .value {
 
 /* Logo and Download share the top row; the page pills get the row below to themselves. */
 @media (max-width: 860px) {
+  .home-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 24px;
+  }
+
   .strip {
     grid-template-columns: 1fr auto;
     grid-template-areas:
@@ -1304,18 +1517,35 @@ a.contact-card .value {
   }
 
   .pill {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
-    padding-inline: 8px;
+    padding-inline: 4px;
   }
 
   .pills.solo .pill {
+    min-width: 0;
     flex: none;
     padding-inline: 16px;
   }
 }
 
+@media (max-width: 380px) {
+  .pills:not(.solo) .pill {
+    font-size: 12px;
+  }
+}
+
 @media (max-width: 600px) {
+  .check-list .card-header {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .check-list .icon-tile {
+    width: 32px;
+    height: 32px;
+  }
+
   .container {
     padding-inline: 16px;
   }
@@ -1327,11 +1557,6 @@ a.contact-card .value {
 
   .hero {
     padding: 32px 0 28px;
-  }
-
-  .hero-tagline {
-    font-size: 18px;
-    line-height: 24px;
   }
 
   .section {

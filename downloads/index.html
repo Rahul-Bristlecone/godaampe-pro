@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download · GodaamPe</title>
-  <meta name="description" content="Get GodaamPe: the Windows app from the Microsoft Store, or the web app in your browser.">
+  <title>Download GodaamPe for Windows | Android and web coming soon</title>
+  <meta name="description" content="Download GodaamPe for Windows from the Microsoft Store. The Android app for retailers and suppliers is coming soon to Google Play.">
   <link rel="canonical" href="https://godaampe.com/downloads/">
   <meta name="theme-color" content="#f3f3f3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#202020" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GodaamPe">
   <meta property="og:title" content="Download GodaamPe">
-  <meta property="og:description" content="The Windows app from the Microsoft Store, or the web app in your browser.">
+  <meta property="og:description" content="Download GodaamPe for Windows from the Microsoft Store. The Android app for retailers and suppliers is coming soon to Google Play.">
   <meta property="og:url" content="https://godaampe.com/downloads/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/godaampe-mark.svg" type="image/svg+xml">
@@ -21,13 +21,14 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="container strip">
-    <a class="brand" href="/about/">
+    <a class="brand" href="/" aria-label="GodaamPe home">
       <picture>
         <source srcset="/assets/godaampe-logo-dark.svg" media="(prefers-color-scheme: dark)">
         <img src="/assets/godaampe-logo.svg" width="150" height="50" alt="GodaamPe">
       </picture>
     </a>
     <nav class="pills" aria-label="GodaamPe">
+      <a class="pill" href="/">Home</a>
       <a class="pill" href="/about/">About</a>
       <a class="pill" href="/support/">Support</a>
       <a class="pill" href="/privacy/">Privacy Policy</a>
@@ -44,10 +45,10 @@
     <section class="hero compact">
       <p class="eyebrow">GodaamPe</p>
       <h1 class="hero-title">Download GodaamPe</h1>
-      <p class="hero-description">Install the Windows app from the Microsoft Store, or use GodaamPe in your browser.</p>
+      <p class="hero-description">Get the Windows app today. Android and web access are coming soon.</p>
     </section>
 
-    <div class="grid cols-2">
+    <div class="grid cols-3">
       <section class="card download-card" aria-labelledby="windows-app">
         <div class="card-header">
           <span class="icon-tile">
@@ -58,13 +59,36 @@
             <p class="caption secondary">Windows 10 (version 1809 or later) or Windows 11</p>
           </div>
         </div>
-        <p class="secondary">Install the GodaamPe app from the Microsoft Store to use the Retailer Portal, Supplier Portal and Sales Hub on Windows.</p>
+        <p class="secondary">Order stock in the Retailer Portal, prepare invoices in the Supplier Portal or scan products and print bills with Sales Hub.</p>
         <div class="download-action">
           <a class="store-button" href="https://apps.microsoft.com/detail/9n1v76mk1cr8">
             <img src="/assets/microsoft-store.svg" width="28" height="28" alt="">
             <span class="store-button-text">
               <span class="store-button-small">Download from the</span>
               <span class="store-button-large">Microsoft Store</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="card download-card" aria-labelledby="android-app">
+        <div class="card-header">
+          <span class="icon-tile">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="1.5" width="10" height="17" rx="2"/><path d="M9 4h2M9 16h2"/></svg>
+          </span>
+          <div>
+            <h2 class="card-title" id="android-app">Android app</h2>
+            <p class="caption secondary">Coming soon to Google Play</p>
+          </div>
+        </div>
+        <p class="secondary">Retailers can order stock and review invoices on their phones. Suppliers can check batches, track expiry dates and record payments.</p>
+        <div class="download-action">
+          <!-- GOOGLE_PLAY_URL: Replace #google-play with the published listing URL. -->
+          <a class="store-button" href="#google-play">
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="#48bafa" d="M4 2 16 14 4 26Z"/><path fill="#37c580" d="M4 2 19 10 15 14Z"/><path fill="#ff5866" d="M4 26 15 14 19 18Z"/><path fill="#ffcf47" d="m15 14 4-4 7 4-7 4Z"/></svg>
+            <span class="store-button-text">
+              <span class="store-button-small">Get it on</span>
+              <span class="store-button-large">Google Play</span>
             </span>
           </a>
         </div>
@@ -77,17 +101,21 @@
           </span>
           <div>
             <h2 class="card-title" id="web-app">Web app</h2>
-            <p class="caption secondary">In your browser</p>
+            <p class="caption secondary">Coming soon in your browser</p>
           </div>
         </div>
-        <p class="secondary">Use GodaamPe in your browser without installing the Windows app.</p>
+        <p class="secondary">The web app will let you access GodaamPe from a browser without installing software on your computer.</p>
         <div class="download-action">
           <button type="button" class="button accent large web-app-button" popovertarget="web-app-soon">
             <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15"/><path d="M10 2.5c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5z"/></svg>
-            Open the web app
+            Web app availability
           </button>
         </div>
       </section>
+    </div>
+
+    <div class="infobar" id="google-play" tabindex="-1">
+      <p><strong>Google Play listing coming soon.</strong> Check back here for the Android download. You can use the <a href="#windows-app">Windows app</a> today.</p>
     </div>
 
     <div class="dialog" id="web-app-soon" popover role="dialog" aria-labelledby="web-app-soon-title">
@@ -105,7 +133,7 @@
     <div class="footer-inner">
       <p class="copyright">
         <img src="/assets/godaampe-mark.svg" width="26" height="26" alt="">
-        <span>© 2026 GodaamPe India Pvt. Ltd. All rights reserved.</span>
+        <span>© 2027 GodaamPe India Pvt. Ltd. All rights reserved.</span>
       </p>
       <ul class="footer-social-links" aria-label="Social media and contact">
         <li><a class="footer-social-link" href="mailto:support@godaampe.com" aria-label="Email GodaamPe"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3.5 6.5 6.5 4.5 6.5-4.5"/></svg></a></li>
@@ -115,6 +143,7 @@
         <li><a class="footer-social-link" href="https://www.facebook.com/profile.php?id=61595306186424" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon brand-icon-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 21v-8.1h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.5c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7.7v3.1h2.8V21z"/></svg></a></li>
       </ul>
       <ul class="footer-links">
+        <li><a class="hyperlink" href="/">Home</a></li>
         <li><a class="hyperlink" href="/about/">About</a></li>
         <li><a class="hyperlink" href="/support/">Support</a></li>
         <li><a class="hyperlink" href="/privacy/">Privacy Policy</a></li>
